@@ -85,13 +85,6 @@ if [ "$UPDATE_FLAKE" = true ]; then
     echo "Saving updated flake.lock to Git..."
 
     git add -- flake.lock
-
-    if ! git diff --cached --quiet -- flake.lock; then
-        git commit -m "Update flake inputs $(date +%F-%H%M)" \
-            --only -- flake.lock
-    else
-        echo "No flake.lock changes to commit."
-    fi
 fi
 
 # Adaptive generation cleanup
