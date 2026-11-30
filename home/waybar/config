@@ -138,7 +138,13 @@
                 "transition-duration": 600,
                 "transition-to-left": true,
             },
-            "modules": ["custom/expand","custom/colorpicker","custom/screenshot","bluetooth","custom/update","custom/endpoint"],
+            "modules": ["custom/expand","custom/ai","custom/colorpicker","custom/screenshot","bluetooth","custom/update","custom/endpoint"],
+        },
+        "custom/ai": {
+            "exec": "~/.config/waybar/scripts/toggle-ai.sh status",
+            "interval": 5,
+            "on-click": "~/.config/waybar/scripts/toggle-ai.sh toggle",
+            "tooltip": "click to toggle local AI stack"
         },
         "custom/colorpicker": {
             "format": "{}",
