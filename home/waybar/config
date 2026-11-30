@@ -142,6 +142,7 @@
         },
         "custom/ai": {
             "exec": "~/.config/waybar/scripts/toggle-ai.sh status",
+            "return-type": "json",
             "interval": 5,
             "on-click": "~/.config/waybar/scripts/toggle-ai.sh toggle",
             "tooltip": "click to toggle local AI stack"

@@ -15,7 +15,11 @@ total_count() {
 
 case "${1:-toggle}" in
   status)
-    [[ "$(running_count)" -gt 0 ]] && echo "󰠓 AI: on" || echo "󰍇 AI: off"
+    if [[ "$(running_count)" -gt 0 ]]; then
+      echo '{"text":"","class":"on"}'
+    else
+      echo '{"text":"","class":"off"}'
+    fi
     ;;
   toggle)
     if [[ "$(running_count)" -gt 0 ]]; then

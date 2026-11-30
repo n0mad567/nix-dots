@@ -211,3 +211,20 @@ tooltip {
     padding: 0px 5px;
     transition: all .3s ease; 
 }
+
+/* AI stack */
+#custom-ai:hover {
+  transition: all .3s ease;
+  color:@color9;
+}
+#custom-ai {
+  padding: 0px 5px;
+  transition: all .3s ease;
+  color: @color7;
+}
+#custom-ai.on {
+  color: #26A65B;
+}
+#custom-ai.off {
+  color: alpha(#f53c3c, .6);
+}
