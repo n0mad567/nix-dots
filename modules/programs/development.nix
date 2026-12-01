@@ -11,6 +11,7 @@
     gnumake
     cmake
     openssl
+    opencode
   ];
 
   programs.virt-manager.enable = true;
