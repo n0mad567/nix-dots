@@ -20,7 +20,7 @@ This repository contains my personal NixOS configuration.
 * Wofi application launcher
 * Kitty terminal
 * Fastfetch system information
-* Wlogout power menu
+* Waybar power menu (suspend / reboot / shutdown / lock)
 * Separate desktop and laptop host configurations
 
 ---
@@ -135,7 +135,7 @@ It declaratively deploys the configuration directories for:
 * Kitty
 * Wofi
 * Fastfetch
-* Wlogout
+* Waybar power menu
 
 ---
 
@@ -171,7 +171,7 @@ hosts/laptop/
 
 5. Review disk, bootloader, networking, and user settings before rebuilding.
 
-6. Run the rebuild.sh script in the scripts directory.
+6. Run the update.sh script in the scripts directory.
 
 For a fresh NixOS installation, make sure you understand every configuration option before applying it.
 

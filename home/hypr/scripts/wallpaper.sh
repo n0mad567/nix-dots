@@ -27,6 +27,7 @@ selected=$(
         done
     } | wofi \
         --show dmenu \
+        --style "$HOME/.config/wofi/wallpaper-style.css" \
         --prompt "Wallpaper" \
         --allow-images \
         --parse-search \

@@ -81,7 +81,7 @@ local browser     = "zen"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-    --hl.exec_cmd("hypridle")
+    hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
     --hl.exec_cmd("tailscale serve --bg 3000")
 
@@ -111,6 +111,10 @@ hl.exec_cmd([[
 
         # Generate the matching pywal theme.
         wal -i "$WALLPAPER"
+
+        # Refresh the image hyprlock uses as its background.
+        mkdir -p "$HOME/.cache"
+        cp -f "$WALLPAPER" "$STATE_FILE.image"
     '
 ]])
 
@@ -417,9 +421,9 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(0))
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('sh -c \'mkdir -p "$HOME/Photos/Screenshots"; f="$HOME/Photos/Screenshots/$(date +%Y%m%d_%H%M%S).png"; tmp="$(mktemp --suffix=.png)"; trap \'\\\'\'rm -f "$tmp"\'\\\'\' EXIT; if grim -g "$(slurp)" "$tmp"; then choice="$(printf "Edit screenshot\\nSave + copy\\n" | wofi --dmenu --hide-search --prompt "Screenshot" --width 300 --height 160 --lines 2 --style "$HOME/.config/wofi/screenshot.css")"; if [ "$choice" = "Edit screenshot" ]; then swappy -f "$tmp" -o "$f" && [ -s "$f" ] && wl-copy --type image/png < "$f"; elif [ "$choice" = "Save + copy" ]; then cp "$tmp" "$f" && wl-copy --type image/png < "$tmp"; fi; fi\''))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('sh -c \'mkdir -p "$HOME/Photos/Screenshots"; f="$HOME/Photos/Screenshots/$(date +%Y%m%d_%H%M%S).png"; tmp="$(mktemp --suffix=.png)"; trap \'\\\'\'rm -f "$tmp"\'\\\'\' EXIT; if grim -g "$(slurp)" "$tmp"; then choice="$(printf "Edit screenshot\\nSave + copy\\n" | wofi --dmenu --hide-search --prompt "Screenshot" --width 300 --height 160 --lines 2 --style "$HOME/.config/wofi/screenshot.css")"; if [ "$choice" = "Edit screenshot" ]; then swappy -f "$tmp" -o "$f" && [ -s "$f" ] && wl-copy --type image/png < "$f"; elif [ "$choice" = "Save + copy" ]; then cp "$tmp" "$f" && wl-copy --type image/png < "$tmp"; fi; fi\''))
-hl.bind("Print", hl.dsp.exec_cmd('sh -c \'mkdir -p "$HOME/Photos/Screenshots"; f="$HOME/Photos/Screenshots/$(date +%Y%m%d_%H%M%S).png"; tmp="$(mktemp --suffix=.png)"; trap \'\\\'\'rm -f "$tmp"\'\\\'\' EXIT; if grim -g "$(slurp)" "$tmp"; then choice="$(printf "Edit screenshot\\nSave + copy\\n" | wofi --dmenu --hide-search --prompt "Screenshot" --width 300 --height 160 --lines 2 --style "$HOME/.config/wofi/screenshot.css")"; if [ "$choice" = "Edit screenshot" ]; then swappy -f "$tmp" -o "$f" && [ -s "$f" ] && wl-copy --type image/png < "$f"; elif [ "$choice" = "Save + copy" ]; then cp "$tmp" "$f" && wl-copy --type image/png < "$tmp"; fi; fi\''))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("~/nix-dots/scripts/screenshot.sh"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/nix-dots/scripts/screenshot.sh"))
+hl.bind("Print", hl.dsp.exec_cmd("~/nix-dots/scripts/screenshot.sh"))
 
 
 -- Move focus with mainMod + arrow keys

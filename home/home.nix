@@ -33,11 +33,6 @@
   '';
   };
 
-  home.file.".config/hypr/scripts/wallpaper.sh" = {
-    source = ./hypr/scripts/wallpaper.sh;
-    executable = true;
-  };
-
   home.packages = with pkgs; [
     #home
     git

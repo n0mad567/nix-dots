@@ -1,11 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Check if waybar is running
-if pgrep -x ".waybar-wrapped" > /dev/null; then
-    # If running, kill the waybar process
-    pkill -x ".waybar-wrapped"
+# Waybar may run either as plain "waybar" or as ".waybar-wrapped".
+if pgrep -x "waybar" > /dev/null || pgrep -x ".waybar-wrapped" > /dev/null; then
+    pkill -x "waybar" 2>/dev/null || true
+    pkill -x ".waybar-wrapped" 2>/dev/null || true
 else
-    # If not running, start waybar
     waybar &
 fi
-
-
