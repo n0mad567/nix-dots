@@ -35,6 +35,7 @@
 
   home.packages = with pkgs; [
     #home
+    libnotify
     git
     vim
     blueman
