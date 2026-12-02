@@ -47,26 +47,32 @@ in
         # Use normal_installed so extensions can be disabled/removed from the UI.
         "uBlock0@raymondhill.net" = {
           installation_mode = "normal_installed";
+          private_browsing = true;
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
         };
         "sponsorBlocker@ajay.app" = {
           installation_mode = "normal_installed";
+          private_browsing = true;
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi";
         };
         "firefox@tampermonkey.net" = {
           installation_mode = "normal_installed";
+          private_browsing = true;
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/tampermonkey/latest.xpi";
         };
         "jid1-ZAdIEUB7XOzOJw@jetpack" = {
           installation_mode = "normal_installed";
+          private_browsing = true;
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/duckduckgo-for-firefox/latest.xpi";
         };
         "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
           installation_mode = "normal_installed";
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden/latest.xpi";
+          private_browsing = true;
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/{446900e4-71c2-419f-a6a7-df9c091e268b}";
         };
         "{91aa3897-2634-4a8a-9092-279db23a7689}" = {
           installation_mode = "normal_installed";
+          private_browsing = true;
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/zen-internet/latest.xpi";
         };
       };
@@ -89,7 +95,7 @@ in
         "browser.tabs.allow_transparent_browser" = true;
         "mod.sameerasw.zen_transparent_sidebar_enabled" = true;
         "mod.sameerasw.zen_transparent_glance_enabled" = true;
-        "mod.sameerasw.zen_transparency_color" = "#00000000";
+        "mod.sameerasw.zen_transparency_color" = "#00000069";
         "mod.sameerasw.zen_bg_blur" = "3px";
         "mod.sameerasw.zen_bg_opacity" = "0.8";
         "mod.sameerasw.zen_bg_img_enabled" = false;
