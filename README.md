@@ -60,10 +60,12 @@ hosts/desktop
 hosts/laptop
 ```
 
-Each host contains its own:
+Hosts only contain what is specific to the machine:
 
-* Main NixOS configuration
+* Main NixOS configuration (hostName, swap/LUKS, hardware)
 * Hardware configuration
+
+Shared configuration lives in `modules/common.nix`, imported by every host.
 
 ---
 
@@ -74,6 +76,14 @@ Reusable configuration is organized into:
 ```text
 modules/
 ```
+
+`modules/common.nix` imports the shared modules used by every host:
+
+* System: bluetooth, nix, boot, networking, locale, users, fonts
+* Desktop: hyprland, audio, sddm, environment
+* Programs: apps, development, gaming
+
+Hosts import `modules/common.nix` and add only what is host-specific.
 
 ### Desktop
 
@@ -94,7 +104,8 @@ Contains desktop environment-related configuration such as:
 modules/programs/
 ```
 
-Contains program and software configuration.
+Contains program and software configuration. `laptop.nix` is the one
+host-specific module and is only imported by the laptop host.
 
 ### System
 
@@ -135,7 +146,14 @@ It declaratively deploys the configuration directories for:
 * Kitty
 * Wofi
 * Fastfetch
-* Waybar power menu
+
+Host-specific behaviour is selected via the `host` specialArg (e.g. `"desktop"`
+vs `"laptop"`), which is passed from `flake.nix` into both the NixOS configuration
+and the Home Manager configuration.
+
+For Waybar, the config is a shared JSONC file (`home/waybar/config`). On the
+desktop the AI toggle element (`custom/ai`) is included; on the laptop it is
+stripped out at evaluation time.
 
 ---
 

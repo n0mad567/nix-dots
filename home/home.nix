@@ -1,11 +1,26 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, host, ... }:
 
+let
+  # The waybar config is a shared JSONC file. The AI toggle lives in the
+  # desktop panel only, so non-desktop hosts get the AI bits stripped out.
+  waybarConfig = builtins.readFile ./waybar/config;
+  customAiBlock = "        \"custom/ai\": {\n            \"exec\": \"~/.config/waybar/scripts/toggle-ai.sh status\",\n            \"return-type\": \"json\",\n            \"interval\": 5,\n            \"on-click\": \"~/.config/waybar/scripts/toggle-ai.sh toggle\",\n            \"tooltip\": \"click to toggle local AI stack\"\n        },\n";
+  waybarConfigHost =
+    if host == "desktop" then waybarConfig
+    else builtins.replaceStrings [
+      ",\"custom/ai\","
+      customAiBlock
+    ] [
+      ","
+      ""
+    ] waybarConfig;
+in
 {
   home.username = "fletcher";
   home.homeDirectory = "/home/fletcher";
 
   imports = [
-    
+
   ];
 
   home.stateVersion = "25.11";
@@ -14,7 +29,9 @@
 
   xdg.configFile."hypr".source = ./hypr;
 
-  xdg.configFile."waybar".source = ./waybar;
+  xdg.configFile."waybar/config".text = waybarConfigHost;
+  xdg.configFile."waybar/style.css".source = ./waybar/style.css;
+  xdg.configFile."waybar/scripts".source = ./waybar/scripts;
 
   xdg.configFile."kitty".source = ./kitty;
 
@@ -58,5 +75,5 @@
     grim
     wl-clipboard
   ];
-  
+
 }

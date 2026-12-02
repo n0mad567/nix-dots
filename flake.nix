@@ -1,5 +1,4 @@
 {
-
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -23,49 +22,34 @@
   }:
   let
     system = "x86_64-linux";
+
+    mkHost = host: nixpkgs.lib.nixosSystem {
+      inherit system;
+
+      specialArgs = {
+        inherit inputs host;
+      };
+
+      modules = [
+        ./hosts/${host}
+
+        home-manager.nixosModules.home-manager
+
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+
+          home-manager.extraSpecialArgs = { inherit host; };
+
+          home-manager.users.fletcher = import ./home/home.nix;
+        }
+      ];
+    };
   in
   {
     nixosConfigurations = {
-      desktop = nixpkgs.lib.nixosSystem {
-        inherit system;
-
-        specialArgs = {
-          inherit inputs;
-        };
-
-        modules = [
-          ./hosts/desktop
-
-          home-manager.nixosModules.home-manager
-
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-
-            home-manager.users.fletcher = import ./home/home.nix;
-          }
-        ];
-      };
-      laptop = nixpkgs.lib.nixosSystem {
-        inherit system;
-	
-	specialArgs = {
-	  inherit inputs;
-	};
-
-	modules = [
-	  ./hosts/laptop
-
-	  home-manager.nixosModules.home-manager
-
-	  {
-	    home-manager.useGlobalPkgs = true;
-	    home-manager.useUserPackages = true;
-
-	    home-manager.users.fletcher = import ./home/home.nix;
-	  }
-	];
-      };
+      desktop = mkHost "desktop";
+      laptop = mkHost "laptop";
     };
   };
 }
