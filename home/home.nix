@@ -1,4 +1,4 @@
-{ config, pkgs, lib, host, ... }:
+{ config, pkgs, lib, host, inputs, ... }:
 
 let
   # The waybar config is a shared JSONC file. The AI toggle lives in the
@@ -20,7 +20,7 @@ in
   home.homeDirectory = "/home/fletcher";
 
   imports = [
-
+    ./zen.nix
   ];
 
   home.stateVersion = "25.11";
@@ -47,6 +47,11 @@ in
   xdg.configFile."wofi".source = ./wofi;
 
   xdg.configFile."fastfetch".source = ./fastfetch;
+
+  xdg.configFile."opencode" = {
+    source = ./opencode;
+    force = true;
+  };
 
   xdg.configFile."wal/templates/hyprlock-colors.conf".source = ./hypr/hyprlock-colors.conf.template;
 

@@ -1,3 +1,4 @@
 result
 hosts/laptop/hardware-configuration.nix
 hosts/desktop/hardware-configuration.nix
+home/opencode/strata.api-key

@@ -39,7 +39,7 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
 
-          home-manager.extraSpecialArgs = { inherit host; };
+          home-manager.extraSpecialArgs = { inherit host inputs; };
 
           home-manager.users.fletcher = import ./home/home.nix;
         }

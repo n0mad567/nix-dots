@@ -20,6 +20,7 @@ This repository contains my personal NixOS configuration.
 * Wofi application launcher
 * Kitty terminal
 * Fastfetch system information
+* Zen Browser (extensions, transparency, sidebar)
 * Waybar power menu (suspend / reboot / shutdown / lock)
 * Separate desktop and laptop host configurations
 
@@ -37,6 +38,7 @@ This repository contains my personal NixOS configuration.
 | Waybar    | Status bar                                |
 | Wofi      | Application launcher                      |
 | Kitty     | Terminal                                  |
+| Zen Browser | Privacy-focused web browser            |
 | Pywal     | Dynamic color generation                  |
 | Awww      | Wallpaper daemon                          |
 | Fastfetch | System information                        |
@@ -146,6 +148,12 @@ It declaratively deploys the configuration directories for:
 * Kitty
 * Wofi
 * Fastfetch
+* OpenCode
+
+Zen Browser is configured through a dedicated Home Manager module (`home/zen.nix`)
+that manages the profile, `user.js`, and browser policies (including extensions)
+for a declarative, non-personal setup. Personal data such as bookmarks, downloads,
+sync username, workspaces, and theme choices remain in the browser.
 
 Host-specific behaviour is selected via the `host` specialArg (e.g. `"desktop"`
 vs `"laptop"`), which is passed from `flake.nix` into both the NixOS configuration
