@@ -29,9 +29,18 @@ in
 
   xdg.configFile."hypr".source = ./hypr;
 
-  xdg.configFile."waybar/config".text = waybarConfigHost;
-  xdg.configFile."waybar/style.css".source = ./waybar/style.css;
-  xdg.configFile."waybar/scripts".source = ./waybar/scripts;
+  xdg.configFile."waybar/config" = {
+    text = waybarConfigHost;
+    force = true;
+  };
+  xdg.configFile."waybar/style.css" = {
+    source = ./waybar/style.css;
+    force = true;
+  };
+  xdg.configFile."waybar/scripts" = {
+    source = ./waybar/scripts;
+    force = true;
+  };
 
   xdg.configFile."kitty".source = ./kitty;
 
