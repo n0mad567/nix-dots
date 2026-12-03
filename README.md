@@ -23,6 +23,7 @@ This repository contains my personal NixOS configuration.
 * Zen Browser (extensions, transparency, sidebar)
 * Waybar power menu (suspend / reboot / shutdown / lock)
 * Separate desktop and laptop host configurations
+* Syncthing starts at boot (system service running as the user; existing GUI-managed setup kept as-is)
 
 ---
 
