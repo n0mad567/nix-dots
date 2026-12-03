@@ -48,8 +48,20 @@ in
 
   xdg.configFile."fastfetch".source = ./fastfetch;
 
-  xdg.configFile."opencode" = {
-    source = ./opencode;
+  # OpenCode: theme, skills, and cli.json are managed; models, api keys, and
+  # model connection settings stay local in ~/.config/opencode/.
+  xdg.configFile."opencode/cli.json" = {
+    source = ./opencode/cli.json;
+    force = true;
+  };
+
+  xdg.configFile."opencode/themes" = {
+    source = ./opencode/themes;
+    force = true;
+  };
+
+  xdg.configFile."opencode/skills" = {
+    source = ./opencode/skills;
     force = true;
   };
 
