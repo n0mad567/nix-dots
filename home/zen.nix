@@ -86,9 +86,9 @@ in
       path = "ax9bkx8m.Default Profile";
       isDefault = true;
 
-      # Non-personal Zen / transparency preferences. Personal data such as
-      # bookmarks, downloads, sync username, workspaces, and theme choices are
-      # intentionally left to the browser.
+      # Non-personal Zen / transparency preferences, plus the dark-mode pin.
+      # Personal data such as bookmarks, downloads, sync username, and workspaces
+      # are intentionally left to the browser.
       settings = {
         # Background transparency
         "zen.widget.linux.transparency" = true;
@@ -112,6 +112,9 @@ in
         "mod.sameerasw_zen_compact_sidebar_type" = "0";
         "mod.sameerasw_zen_empty_tab_logo" = "0";
         "mod.sameerasw_zen_light_tint" = "2";
+
+        # Force dark mode (was previously unmanaged/per-browser).
+        "ui.systemUsesDarkTheme" = 1;
         "mod.sameerasw.zen_notab_img_opacity" = "1";
         "mod.sameerasw.zen_notab_img_size" = "150px";
 

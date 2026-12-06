@@ -14,6 +14,13 @@ let
       ","
       ""
     ] waybarConfig;
+
+  # hypridle is not started on the desktop host, so drop its autostart line.
+  hyprlandLua = builtins.readFile ./hypr/hyprland.lua;
+  hyprlandLuaHost =
+    if host == "desktop" then
+      builtins.replaceStrings ["    hl.exec_cmd(\"hypridle\")\n"] [""] hyprlandLua
+    else hyprlandLua;
 in
 {
   home.username = "fletcher";
@@ -27,7 +34,21 @@ in
 
   programs.home-manager.enable = true;
 
+  # Force dark mode for GTK apps (works for both GTK3 and GTK4).
+  xdg.configFile."gtk-3.0/settings.ini" = {
+    text = "[Settings]\ngtk-application-prefer-dark-theme=true\n";
+    force = true;
+  };
+  xdg.configFile."gtk-4.0/settings.ini" = {
+    text = "[Settings]\ngtk-application-prefer-dark-theme=true\n";
+    force = true;
+  };
+
   xdg.configFile."hypr".source = ./hypr;
+  xdg.configFile."hypr/hyprland.lua" = {
+    text = hyprlandLuaHost;
+    force = true;
+  };
 
   xdg.configFile."waybar/config" = {
     text = waybarConfigHost;
@@ -85,7 +106,6 @@ in
     playerctl
     brightnessctl
     hyprlock
-    hypridle
     kitty
     wofi
     waybar
@@ -100,6 +120,6 @@ in
     swappy
     grim
     wl-clipboard
-  ];
+  ] ++ lib.optional (host != "desktop") hypridle;
 
 }
