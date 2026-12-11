@@ -32,6 +32,12 @@ in
 
   home.stateVersion = "25.11";
 
+  # OnlyOffice only picks up user-level fonts, so deploy the core fonts
+  # (including Times New Roman) into ~/.local/share/fonts.
+  xdg.dataFile."fonts" = {
+    source = "${pkgs.corefonts}/share/fonts";
+  };
+
   programs.home-manager.enable = true;
 
   # Force dark mode for GTK apps (works for both GTK3 and GTK4).

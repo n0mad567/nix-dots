@@ -14,6 +14,7 @@
     unzip
 
     #user apps
+    jq
     discord
     qemu
     ungoogled-chromium
