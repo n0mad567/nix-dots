@@ -24,7 +24,7 @@ Personal NixOS dotfiles. Flakes-based, with two hosts: **desktop** and **laptop*
 
 - **Home-manager `force = true` clobbers local edits.** Anything under the managed `opencode/` paths (cli.json, themes/, skills/) will be overwritten on rebuild. Don't keep live edits there; change them in `home/opencode/` instead.
 - **Waybar is shared JSONC with host-specific bits.** `home/waybar/config` contains a `custom/ai` block (AI toggle). On desktop it's kept; on laptop it's stripped at evaluation time in `home/home.nix` (the `builtins.replaceStrings` trick). If you edit the AI block, edit it here and in the strip logic together, not just the file.
-- **`custom/ai` references `~/Projects/AI/desktop`** via `toggle-ai.sh` — that path is a desktop assumption; the laptop simply doesn't include the element.
+- **`custom/ai` references `~/Projects/local-ai`** via `toggle-ai.sh` — that path is a desktop assumption; the laptop simply doesn't include the element.
 - **Zen is declarative but personal data stays in the browser.** Don't add personal preferences (bookmarks, downloads, sync username) to `home/zen.nix`. Disable self-updates (`DisableAppUpdate = true`) — NixOS owns the package, not Zen.
 - **README.md documents the design.** When you add/remove a managed directory or change the OpenCode split, update `README.md` (Home Manager section + Features list) in the same commit. 
 - **Edit this skill.** If you change the layout, add a host, or change the rebuild process, update this skill to reflect that it any information in the skill is now incorrect or needs updating. It is the canonical reference for working on nix-dots. Do not modify this skill if it is not necessary to reflect changes in the flake layout or rebuild process.

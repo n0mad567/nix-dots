@@ -3,7 +3,7 @@
 # Usage: toggle-ai.sh [toggle|status]
 set -euo pipefail
 
-PROJECT_DIR="${AI_STACK_DIR:-$HOME/Projects/AI/desktop}"
+PROJECT_DIR="${AI_STACK_DIR:-$HOME/Projects/local-ai}"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 SERVE_SCRIPT="$SCRIPT_DIR/tailscale-serve.sh"
 
