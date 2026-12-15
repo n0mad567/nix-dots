@@ -1,0 +1,9 @@
+{
+  "extensions": [
+    "vscjava.vscode-java-pack",
+    "vscjava.vscode-gradle",
+    "vscjava.vscode-android",
+    "vscjava.vscode-kotlin",
+    "vscjava.vscode-java"
+  ]
+}

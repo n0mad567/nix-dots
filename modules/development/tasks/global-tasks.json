@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev: run (android)",
+      "type": "shell",
+      "command": "$HOME/nix-dots/modules/development/dev-run.sh android",
+      "group": "build",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "dev: run (windows)",
+      "type": "shell",
+      "command": "$HOME/nix-dots/modules/development/dev-run.sh windows",
+      "group": "build",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "dev: run (linux)",
+      "type": "shell",
+      "command": "$HOME/nix-dots/modules/development/dev-run.sh linux",
+      "group": "build",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "dev: wipe (android)",
+      "type": "shell",
+      "command": "$HOME/nix-dots/modules/development/cleanup.sh android",
+      "group": "build",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "dev: wipe (windows)",
+      "type": "shell",
+      "command": "$HOME/nix-dots/modules/development/cleanup.sh windows",
+      "group": "build",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "dev: wipe (linux)",
+      "type": "shell",
+      "command": "$HOME/nix-dots/modules/development/cleanup.sh linux",
+      "group": "build",
+      "presentation": { "reveal": "always" }
+    }
+  ]
+}

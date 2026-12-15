@@ -21,6 +21,7 @@ This repository contains my personal NixOS configuration.
 * Kitty terminal
 * Fastfetch system information
 * Zen Browser (extensions, transparency, sidebar)
+* Development Lab (Android emulator, Windows libvirt VM, Linux docker container — Wofi apps + VS Code global tasks)
 * Waybar power menu (suspend / reboot / shutdown / lock)
 * Separate desktop and laptop host configurations
 * Syncthing starts at boot (system service running as the user; existing GUI-managed setup kept as-is)
@@ -128,6 +129,19 @@ Contains system-level configuration including:
 
 ---
 
+# Development Lab
+
+Dev lab for app/malware development across Android, Windows, and Linux.
+Wofi apps: "Android Development", "Windows Development", "Linux Development".
+All logic lives in `modules/development/` (scripts, desktop files, tasks, extension lists) —
+see `modules/development/README.md` for details.
+
+Sandbox tech: Android = NixOS Android emulator + adb (AVD under `~/.android/avd/`);
+Windows = libvirt VM (OVMF + swtpm TPM + virtiofs shared folder) with golden snapshot;
+Linux = docker container (Debian + SSH server).
+
+---
+
 # Home Manager
 
 User-level configuration is located in:
@@ -155,6 +169,10 @@ Zen Browser is configured through a dedicated Home Manager module (`home/zen.nix
 that manages the profile, `user.js`, and browser policies (including extensions)
 for a declarative, non-personal setup. Personal data such as bookmarks, downloads,
 sync username, workspaces, and theme choices remain in the browser.
+
+The Development Lab is configured through its own module (`home/development.nix`),
+which deploys the three Wofi drun desktop files and the user-level VS Code tasks
+(`Code/User/tasks.json`) — all pointing at `modules/development/` in the repo.
 
 Host-specific behaviour is selected via the `host` specialArg (e.g. `"desktop"`
 vs `"laptop"`), which is passed from `flake.nix` into both the NixOS configuration

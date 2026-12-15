@@ -28,6 +28,7 @@ in
 
   imports = [
     ./zen.nix
+    ./development.nix
   ];
 
   home.stateVersion = "25.11";

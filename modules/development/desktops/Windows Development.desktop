@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows Development
+Comment=Launch Windows Development Lab
+Exec=bash -c '$HOME/nix-dots/modules/development/launch.sh windows'
+Icon=applications-development
+Categories=Development;
+Terminal=false

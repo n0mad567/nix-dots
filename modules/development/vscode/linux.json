@@ -1,0 +1,9 @@
+{
+  "extensions": [
+    "ms-vscode.cpptools",
+    "ms-python.python",
+    "ms-azuretools.vscode-docker",
+    "ms-vscode.vscode-shell",
+    "github.vscode-github-actions"
+  ]
+}

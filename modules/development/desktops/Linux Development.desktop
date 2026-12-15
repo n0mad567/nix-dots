@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Linux Development
+Comment=Launch Linux Development Lab
+Exec=bash -c '$HOME/nix-dots/modules/development/launch.sh linux'
+Icon=applications-development
+Categories=Development;
+Terminal=false
