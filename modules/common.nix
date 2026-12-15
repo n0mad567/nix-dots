@@ -18,5 +18,7 @@
     ./programs/apps.nix
     ./programs/development.nix
     ./programs/gaming.nix
+
+    ./development
   ];
 }
