@@ -16,7 +16,7 @@ case "$TYPE" in
             docker start "$NAME"
         else
             docker run -d --name "$NAME" -p 2222:22 \
-                -v "$HOME/Projects/dev-shared:/project" \
+                -v "$HOME/Projects/linux:/project" \
                 -w /project \
                 "$IMAGE" bash -c 'apt-get update -qq && apt-get install -y -qq openssh-server >/dev/null 2>&1 && mkdir -p /run/sshd && /usr/sbin/sshd && exec bash -c "tail -f /dev/null"'
             sleep 5

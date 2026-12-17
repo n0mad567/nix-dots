@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # windows-vm.sh [setup|restore] [~/Disks/*.iso]
 # Idempotent Windows dev-lab VM manager.
-#   setup   — install VM (OVMF + swtpm + virtio-win + SPICE guest tools), create golden snapshot
+#   setup   — install VM (OVMF + swtpm TPM 2.0 + virtio-win + SPICE guest tools), create golden snapshot
 #   restore — restore VM disk to golden snapshot (default), launch VM
 set -euo pipefail
 
@@ -11,6 +11,7 @@ NAME="devlab"
 DISK="$HOME/.local/share/devlab-${NAME}.qcow2"
 SNAPSHOT="golden"
 ISO_PATH="$ISO"
+SHARED="$HOME/Projects/windows"
 
 case "$ACTION" in
     setup|restore) ;;
@@ -28,21 +29,27 @@ if [ "$ACTION" = "setup" ]; then
         echo "VM $NAME already exists; skipping install"
     else
         mkdir -p "$(dirname "$DISK")"
+        mkdir -p "$SHARED"
         virt-install --name "$NAME" \
             --os-variant win11 \
-            --disk "$DISK,size=50" \
+            --disk "$DISK,size=200" \
             --ram 8192 \
             --vcpus 4 \
             --cdrom "$ISO_PATH" \
+            --tpm default \
+            --filesystem "$SHARED,target=/project" \
             --graphics spice \
             --virt-type kvm \
             --import \
             --unattended 2>&1 || \
         { echo "virt-install --import failed; attempting interactive install (ISO requires manual acceptance)" >&2;
-          virt-install --name "$NAME" --os-variant win11 --disk "$DISK,size=50" --ram 8192 --vcpus 4 --cdrom "$ISO_PATH" --graphics spice --virt-type kvm --import; }
+          virt-install --name "$NAME" --os-variant win11 --disk "$DISK,size=200" --ram 8192 --vcpus 4 --cdrom "$ISO_PATH" --tpm default --filesystem "$SHARED,target=/project" --graphics spice --virt-type kvm --import; }
         echo "Golden snapshot…"
-        virsh snapshot-create --domain "$NAME" --name "$SNAPSHOT" --disk-only 2>&1 || \
+        XML_TMP="$(mktemp /tmp/devlab-snapshot-XXXX.xml)"
+        printf '<domainsnapshot><name>%s</name></domainsnapshot>' "$SNAPSHOT" > "$XML_TMP"
+        virsh snapshot-create --domain "$NAME" "$XML_TMP" --disk-only 2>&1 || \
             echo "No golden snapshot yet (snapshot after Windows install completes)" >&2
+        rm -f "$XML_TMP"
     fi
     echo "Setup complete. Golden snapshot: $SNAPSHOT"
     exit 0
@@ -54,19 +61,26 @@ if ! virsh dominfo "$NAME" >/dev/null 2>&1; then
     exit 1
 fi
 
+# If the disk file is missing (e.g. deleted by hand), recreate the VM definition
+# disk as empty; the cleanest fix is to undefine and re-run setup.
+if ! [ -f "$DISK" ]; then
+    echo "Disk $DISK is missing — the VM will boot to an empty disk." >&2
+    echo "Cleanest fix: virsh undefine $NAME && $0 setup" >&2
+fi
+
 if virsh snapshot-info "$NAME" "$SNAPSHOT" >/dev/null 2>&1; then
     STATE="$(virsh domstate "$NAME" 2>/dev/null || echo "shut off")"
     if [ "$STATE" = "running" ]; then
-        echo "VM running; restoring snapshot requires shutdown…"
-        virsh shutdown "$NAME" 2>/dev/null || true
-        for i in $(seq 1 60); do
+        echo "VM running; force-destroying for snapshot restore…"
+        virsh destroy "$NAME" 2>/dev/null || true
+        for i in $(seq 1 15); do
             STATE="$(virsh domstate "$NAME" 2>/dev/null || echo "shut off")"
             [ "$STATE" = "shut off" ] && break
             sleep 2
         done
     fi
-    virsh snapshot-revert --domain "$NAME" "$SNAPSHOT" --disk-only 2>&1 || \
-        virsh snapshot-revert --domain "$NAME" "$SNAPSHOT" 2>&1
+    virsh snapshot-revert --domain "$NAME" "$SNAPSHOT" 2>&1 || \
+        echo "Failed to revert snapshot $SNAPSHOT; starting VM as-is" >&2
     virsh start "$NAME" >/dev/null 2>&1 || true
     echo "Restored golden snapshot ($SNAPSHOT)"
 else

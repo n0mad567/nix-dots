@@ -28,7 +28,17 @@ case "$TYPE" in
             echo "No known build system (package.json/csproj/Makefile). Running make if present." >&2
             make 2>/dev/null || true
         fi
-        echo "Build done. Artifact lands in ~/Projects/dev-shared (virtiofs shared with the VM)."
+        # Deploy: send the whole project folder to the guest, deleting what was there first
+        VM_SSH="${DEVLAB_SSH:-main@192.168.122.61}"
+        REMOTE_DIR="${DEVLAB_REMOTE_DIR:-C:/Users/main/Projects/windows}"
+        SRC_DIR="$HOME/Projects/windows"
+        if ssh -o ConnectTimeout=5 -o BatchMode=yes "$VM_SSH" "true" 2>/dev/null; then
+            ssh "$VM_SSH" "powershell -NoProfile -Command \"if (Test-Path '$REMOTE_DIR') { Remove-Item -Recurse -Force '$REMOTE_DIR' }; New-Item -ItemType Directory -Force -Path '$REMOTE_DIR' | Out-Null\"" >/dev/null 2>&1
+            scp -q -r "$SRC_DIR/." "$VM_SSH:$REMOTE_DIR/"
+            echo "Deployed ~/Projects/windows to guest ($REMOTE_DIR)"
+        else
+            echo "SSH to guest unavailable (install OpenSSH server + key auth) — folder not deployed." >&2
+        fi
         ;;
     linux)
         echo "Running in devlab-linux container…"
